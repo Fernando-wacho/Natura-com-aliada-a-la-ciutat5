@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Verde Sarrià-Sant Gervasi</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    #map { height: 100vh; width: 100%; }
+    .legend { background: white; padding: 10px; line-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Inicializamos el mapa centrado en Sarrià-Sant Gervasi
+    const map = L.map('map').setView([41.400, 2.135], 14);
+
+    // Capa base
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // ---------------------------
+    // PARQUES Y ESPACIOS VERDES
+    // ---------------------------
+    const parques = [
+      { name: "Turó Park", coords: [41.3949, 2.1372], description: "Parc emblemàtic amb escultures i zona infantil" },
+      { name: "Jardins de la Tamarita", coords: [41.4093, 2.1349], description: "Jardí romàntic amb masia i vegetació exuberant" },
+      { name: "Jardins de Can Castelló", coords: [41.3891, 2.1263], description: "Jardins històrics amb arquitectura modernista" },
+      { name: "Jardins de Can Sentmenat", coords: [41.4019, 2.1146], description: "Jardins amb espècies centenàries i zones tranquil·les" },
+      { name: "Parc de l'Oreneta", coords: [41.4126, 2.1088], description: "Gran parc forestal amb tren miniatura i zones d'esbarjo" },
+      { name: "Parc de Monterols", coords: [41.4056, 2.1316], description: "Parc amb vistes panoràmiques i biodiversitat local" },
+      { name: "Jardins del Turó del Putxet", coords: [41.4079, 2.1462], description: "Mirador natural amb vistes a la ciutat" },
+      { name: "Parc de Joan Reventós", coords: [41.4028, 2.1476], description: "Parc amb zones esportives i àrees de descans" },
+      { name: "Jardins de Vil·la Amèlia", coords: [41.3978, 2.1274], description: "Jardí amb història i vegetació mediterrània" },
+      { name: "Jardins de Vil·la Florida", coords: [41.4002, 2.1206], description: "Espai verd tranquil al barri de Sarrià" },
+      { name: "Parc de Can Ponsic", coords: [41.3882, 2.1240], description: "Parc familiar amb zones de joc" },
+      { name: "Jardins de Ca n'Altimira", coords: [41.4013, 2.1331], description: "Jardins amb caràcter tradicional català" },
+      { name: "Jardins de Piscines i Esports", coords: [41.3962, 2.1292], description: "Zona verda vinculada a equipaments esportius" },
+      { name: "Jardins dels Setze Jutges", coords: [41.4007, 2.1453], description: "Petit jardí urbà al costat del Putxet" },
+      { name: "Jardins de Joan Vinyoli", coords: [41.4103, 2.1192], description: "Espai verd a la zona alta del districte" },
+      { name: "Jardins Josep Amat", coords: [41.3973, 2.1322], description: "Jardins de barri amb vegetació autòctona" },
+      { name: "Jardins del Camp de Sarrià", coords: [41.4009, 2.1172], description: "Zona verda al cor de Sarrià" },
+      { name: "Parc Natural de Collserola", coords: [41.4219, 2.1068], description: "El gran pulmó verd de Barcelona, amb extenses àrees forestals" },
+      { name: "Plaça de Pep Ventura", coords: [41.3991, 2.1189], description: "Plaça amb arbrat i zona infantil" },
+      { name: "Plaça de Manuel Corachan", coords: [41.3957, 2.1316], description: "Espai urbà amb vegetació" },
+      { name: "Plaça de John F. Kennedy", coords: [41.3969, 2.1400], description: "Plaça amb arbres i bancs" },
+      { name: "Plaça de Calvó", coords: [41.4001, 2.1161], description: "Punt de trobada al barri de Sarrià" },
+      { name: "Plaça de Joaquim Folguera", coords: [41.4040, 2.1282], description: "Plaça amb zones verdes" },
+    ];
+
+    parques.forEach(p => {
+      L.marker(p.coords, {icon: L.icon({iconUrl:'https://maps.gstatic.com/mapfiles/ms2/micons/green-dot.png', iconSize:[32,32]})})
+        .addTo(map)
+        .bindPopup(`<b>${p.name}</b><br>${p.description}`);
+    });
+
+    // ---------------------------
+    // REFUGIOS CLIMÁTICOS
+    // ---------------------------
+    const refugiosClimaticos = [
+      { name: "Centre Esportiu Municipal Putxet", coords: [41.4048, 2.1498], description: "Refugi climàtic amb zones climatitzades i espais de descans" },
+      { name: "Vil·la Urània", coords: [41.4038, 2.1485], description: "Refugi climàtic amb temperatura de confort i activitats culturals" },
+      { name: "Centre Esportiu Municipal Can Caralleu", coords: [41.4042, 2.1118], description: "Refugi climàtic amb àrees climatitzades i zones de descans" },
+      { name: "Casa Orlandai", coords: [41.3995, 2.1168], description: "Refugi climàtic amb espais frescos i activitats comunitàries" },
+      { name: "Parròquia de Sant Vicenç de Sarrià", coords: [41.3993, 2.1188], description: "Refugi climàtic obert per a la ciutadania" },
+      { name: "Biblioteca J. V. Foix", coords: [41.3992, 2.1178], description: "Refugi climàtic amb sales de lectura i zones de descans" },
+      { name: "Biblioteca Sant Gervasi – Joan Maragall", coords: [41.3988, 2.1418], description: "Refugi climàtic amb àrees d'estudi i zones de lectura" },
+      { name: "Pere Pruna", coords: [41.3965, 2.1358], description: "Refugi climàtic amb activitats i espais climatitzats" },
+      { name: "Casal Sant Ildefons", coords: [41.3978, 2.1402], description: "Refugi climàtic amb zones de descans i climatització" },
+      { name: "Can Castelló", coords: [41.3888, 2.1262], description: "Refugi climàtic amb espais interiors climatitzats" },
+      { name: "Casal Casa Castelló", coords: [41.3888, 2.1264], description: "Refugi climàtic amb zones de descans i confort tèrmic" },
+      { name: "Parròquia de Santa Agnès", coords: [41.3965, 2.1390], description: "Refugi climàtic accessible a la ciutadania" },
+      { name: "Col·legi Oficial de Metges", coords: [41.3958, 2.1268], description: "Refugi climàtic amb climatització i zones de descans" },
+      { name: "Biblioteca Collserola – Josep Miracle", coords: [41.4183, 2.1078], description: "Refugi climàtic de muntanya amb zones de lectura" },
+      { name: "Centre d'Informació Parc Collserola", coords: [41.4195, 2.1088], description: "Refugi climàtic amb espais climatitzats i informació" },
+      { name: "Mercat de Sarrià", coords: [41.3988, 2.1198], description: "Refugi climàtic amb ambient fresc (estiu)" },
+      { name: "Mercat de Galvany", coords: [41.3972, 2.1415], description: "Refugi climàtic amb espais frescos (estiu)" },
+      { name: "Museu CosmoCaixa", coords: [41.4128, 2.1308], description: "Refugi climàtic amb grans sales climatitzades (estiu)" },
+      { name: "Vil·la Florida", coords: [41.4002, 2.1205], description: "Refugi climàtic amb zones climatitzades" },
+      { name: "Museu Monestir de Pedralbes", coords: [41.3935, 2.1128], description: "Refugi climàtic amb zones interiors fresques (estiu)" },
+    ];
+
+    refugiosClimaticos.forEach(r => {
+      L.marker(r.coords, {icon: L.icon({iconUrl:'https://maps.gstatic.com/mapfiles/ms2/micons/blue-dot.png', iconSize:[32,32]})})
+        .addTo(map)
+        .bindPopup(`<b>${r.name}</b><br>${r.description}`);
+    });
+
+    // ---------------------------
+    // NUEVAS PROPUESTAS
+    // ---------------------------
+    const nuevasPropuestas = [
+      { name: "Corredor Verde Bonanova", coords: [41.4030, 2.1350], description: "Eix verd amb arbres autòctons", justificacion: "Connectaria els Jardins de la Tamarita amb el Turó Park creant un corredor de biodiversitat. Reduiria l'efecte illa de calor i milloraria la qualitat de l'aire." },
+      { name: "Microparc Via Augusta", coords: [41.3970, 2.1420], description: "Transformació de plaça en espai verd", justificacion: "Proporcionaria refugis climàtics de proximitat i zones de descans per als vianants." },
+      { name: "Jardí Vertical C/ Mandri", coords: [41.4000, 2.1400], description: "Instal·lació de jardins verticals en façanes", justificacion: "Actuarien com a aïllant tèrmic, millorant la qualitat de l'aire i creant un corredor verd visual." },
+      { name: "Bosc Urbà Tres Torres", coords: [41.3940, 2.1300], description: "Plantació intensiva d'arbrat", justificacion: "Augmentaria la captura de CO₂, crearia hàbitat per a fauna urbana i oferiria ombra." },
+      { name: "Corredor Biodiversitat Putxet", coords: [41.4070, 2.1400], description: "Connexió ecològica entre parcs", justificacion: "Facilitaria el moviment de pol·linitzadors i aus, creant una xarxa ecològica." },
+      { name: "Renaturalització Ronda General Mitre", coords: [41.3930, 2.1250], description: "Transformació parcial de calçada en zona verda", justificacion: "Reduir carrils de circulació i crear una via verda amb arbrat dens milloraria la connectivitat." },
+      { name: "Azotea Verde Centro Comercial L'Illa", coords: [41.3873, 2.1290], description: "Transformació de la coberta en jardí urbà accessible", justificacion: "Reduiria l'efecte illa de calor i crearia un oasi verd en una zona altament urbanitzada." },
+      { name: "Plaza Verde Tres Torres", coords: [41.3948, 2.1298], description: "Reconversió d'espai de pas en plaça verda", justificacion: "Seria un node ecològic que connectaria amb el Bosc Urbà Tres Torres proposat." },
+      { name: "Jardín Vertical Estación Sarrià", coords: [41.3988, 2.1193], description: "Façana vegetal a l'estació de FGC", justificacion: "Milloraria la qualitat de l'aire i reduiria la contaminació acústica del tren." },
+      { name: "Bosque Urbano Zona Universitaria", coords: [41.3868, 2.1148], description: "Creació de bosc lineal al campus universitari", justificacion: "Connectaria amb Collserola i milloraria la qualitat de l'aire per als estudiants." },
+    ];
+
+    nuevasPropuestas.forEach(p => {
+      L.marker(p.coords, {icon: L.icon({iconUrl:'https://maps.gstatic.com/mapfiles/ms2/micons/red-dot.png', iconSize:[32,32]})})
+        .addTo(map)
+        .bindPopup(`<b>${p.name}</b><br>${p.description}<br><i>${p.justificacion}</i>`);
+    });
+
+    // ---------------------------
+    // LEYENDA
+    // ---------------------------
+    const legend = L.control({position: 'bottomright'});
+    legend.onAdd = function (map) {
+      const div = L.DomUtil.create('div', 'legend');
+      div.innerHTML = `
+        <b>Leyenda</b><br>
+        <img src="https://maps.gstatic.com/mapfiles/ms2/micons/green-dot.png" width="16"> Parques y jardines<br>
+        <img src="https://maps.gstatic.com/mapfiles/ms2/micons/blue-dot.png" width="16"> Refugios climáticos<br>
+        <img src="https://maps.gstatic.com/mapfiles/ms2/micons/red-dot.png" width="16"> Nuevas propuestas
+      `;
+      return div;
+    };
+    legend.addTo(map);
+  </script>
+</body>
+</html>
